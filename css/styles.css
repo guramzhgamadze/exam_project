@@ -123,6 +123,10 @@ summary {
   line-height: 1.4;
   color: #d5deec;
 }
+.wlc-head .wlc-own {
+  font-weight: 600;
+  color: #fff;
+}
 .wlc-logo {
   flex: none;
   width: 56px;
