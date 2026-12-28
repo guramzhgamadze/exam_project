@@ -10,24 +10,27 @@ An interactive practice app for Georgia's National Exams (ერთიანი 
 
 ## ✨ Features
 
-- **📄 18 official exam papers** spanning **2010–2025** (including the second variants for 2021 & 2022) — **~980 questions** total.
-- **📝 Exam mode** — one question at a time, a live countdown timer, keyboard (↑ ↓ ← →) and swipe navigation, and a progress dot-bar.
-- **💾 Autosave & resume** — close the tab mid-exam and pick up exactly where you left off (answers + remaining time are restored).
-- **✅ Instant MCQ grading** — multiple-choice answers are checked automatically, including questions that accept several correct options.
-- **🖊️ Self-graded open questions** — after finishing, mark each open answer ✓/✗ against the model answer. The final mark is withheld until every open answer is checked, with a clear notice that an ungraded exam won't count.
-- **📊 Statistics dashboard** — overall %, per-year breakdown, full exam history, and a collapsible list of **every** mistake. Repeated mistakes show how many times you picked the same wrong answer.
-- **🔁 Full review** — click any year to reopen a whole exam with your answers vs. the correct ones (questions, images, options included).
-- **🤖 AI report export** — download a clean Markdown report of all your answers vs. the correct ones, ready to paste into an AI for personalised study advice.
+- **📄 18 official exam papers** spanning **2010–2025** (including the second variants for 2021 & 2022) — **983 questions** in total. The start page shows every paper with your best result in one of four colours.
+- **📝 Exam mode** — one question at a time, the picture beside the answers (press it to enlarge), a live countdown timer, all question numbers in view, keyboard (↑ ↓ ← → and 1–4) and swipe navigation.
+- **💾 Autosave & resume** — close the tab mid-exam and pick up exactly where you left off (answers + remaining time are restored). A refresh or the browser's back button loses nothing.
+- **✅ Automatic grading** — tests, matching grids, lists and fill-in blanks are checked by the site with the scoring rules of the official answer sheets.
+- **🖊️ Self-graded written answers** — mark each written part ✓/✗ against the right answer. The final mark is withheld until every written answer is graded.
+- **📊 Statistics** — overall result, every year at a glance, full history, all mistakes with the options you picked.
+- **🎯 Weak topics** — results by the sections of the national programme, with practice on a chosen topic.
+- **🔁 Mistakes test** — a test made of the questions you got wrong (all years or one year). Practice never changes your exam results.
+- **🛟 Nothing is lost by accident** — deleting, clearing, finishing and starting anew always ask first.
+- **🤖 AI report export** — a Markdown report of all your answers vs. the correct ones, ready to paste into an AI for personalised study advice.
 - **📤 Backup / restore** — export and import your statistics as JSON.
-- **📱 Responsive** — works on desktop and mobile, with a slide-in drawer and touch gestures.
+- **📱 Responsive** — from a small phone to a large monitor.
 
 ---
 
 ## 🧮 How scoring works
 
-- Each exam is scored out of its **whole test size** (all MCQs + every open sub-answer), e.g. `56 / 70`.
-- MCQs are graded automatically. Open answers are **graded by you** on the results screen.
-- A session is counted in your statistics **only once all open answers are graded**. Until then it's marked **⚠️ შეუმოწმებელი** (unchecked) and excluded from totals — so your stats always reflect honest, complete results.
+- Every question has the points of the official paper: 75 per paper in 2010–2015, 70 since then.
+- A question with several parts gives its points part by part. Where the examination centre has its own rule (for example "the number of right columns less two" in 2010, 2011 and 2014), the site follows it. Totals are rounded to half a point.
+- An exam is counted in your statistics **only once all written answers are graded**. Until then it is marked „შესაფასებელი“.
+- If a question or a key is corrected on the site, the statistics offer to refresh the results that contain it.
 
 ---
 
@@ -35,19 +38,33 @@ An interactive practice app for Georgia's National Exams (ერთიანი 
 
 ```
 exam_project/
-├── index.html          # App shell: welcome, selection, exam, results screens
-├── css/
-│   └── styles.css      # All styling (fluid/responsive, no framework)
+├── index.html           # Page skeleton
+├── css/styles.css       # All styling (no framework)
 ├── js/
-│   ├── data.js         # All exam question data (EXAMS) — generated
-│   ├── app.js          # Exam flow: selection, test mode, autosave, results
-│   └── analytics.js    # Statistics, persistence, grading, review, export
-└── images/             # NAEC logos and question illustrations
+│   ├── data.js          # The question bank (EXAMS), the single source of truth
+│   ├── topics.js        # The topic of every question — made by tools/build_topics.mjs
+│   ├── ui.js            # Icons, dates, colours of a result, the question before something is lost
+│   ├── question.js      # The parts of a question: options, grids, lists, blanks, pictures, points
+│   ├── app.js           # Pages and their addresses, the cover of a paper, the exam
+│   ├── analytics.js     # Saved results, statistics, the result of an exam, export and import
+│   ├── practice.js      # The mistakes test and practice by topic
+│   └── welcome.js       # The start page
+├── images/              # NAEC logos and question illustrations
+└── tools/
+    ├── check_site.js    # Self-check of the bank and the scripts
+    └── build_topics.mjs # Writes js/topics.js
 ```
 
 **Data model (localStorage):**
-- `biology_exam_stats_v1` — completed sessions, answers, and open-answer grades.
+- `biology_exam_stats_v1` — completed sessions, answers, and grades of written answers.
 - `biology_exam_progress_v1` — the in-progress exam for autosave/resume.
+
+**After any change** run the self-check. With `--plant` it also breaks the code on purpose in 80 ways and reports every break that goes unnoticed (`--plant 1/4` … `4/4` share the work):
+
+```bash
+node tools/check_site.js
+node tools/check_site.js --plant
+```
 
 ---
 
